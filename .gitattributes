@@ -1,0 +1,2 @@
+# Preserve upstream notice/manifest bytes, including CRLF line endings.
+packaging/windows/licenses/arknights-studio/** -text whitespace=cr-at-eol
