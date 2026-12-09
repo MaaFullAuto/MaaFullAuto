@@ -1,0 +1,120 @@
+{
+  "Uncertain": {
+    "algorithm": "JustReturn",
+    "next": []
+  },
+  "OrdinaryProxy": {
+    "baseTask": "UsePrtsSuccessCheck",
+    "template": "UsePrtsSuccess.png",
+    "next": [],
+    "sub": [],
+    "exceededNext": [],
+    "onErrorNext": [],
+    "reduceOtherTimes": [],
+    "action": "DoNothing"
+  },
+  "Activate": {
+    "baseTask": "UsePrts-AnnihilationCheck",
+    "template": "UsePrts-Annihilation.png",
+    "next": ["@Ready", "@Activate", "@NoProxy", "@OrdinaryProxy", "@Unavailable"],
+    "sub": [],
+    "exceededNext": ["@Unavailable"],
+    "onErrorNext": ["@Uncertain"],
+    "reduceOtherTimes": [],
+    "action": "ClickSelf",
+    "postDelay": 1000,
+    "maxTimes": 10
+  },
+  "Record": {
+    "baseTask": "AnnihilationPrtsRecordConfirm",
+    "template": "AnnihilationPrtsRecordConfirm.png",
+    "next": ["@Record", "@LevelUp", "@Settled", "@SettledGeneric", "@Wait"],
+    "sub": [],
+    "exceededNext": [],
+    "onErrorNext": ["@Uncertain"],
+    "reduceOtherTimes": []
+  },
+  "Wait": {
+    "algorithm": "JustReturn",
+    "next": ["@Defeat", "@Record", "@LevelUp", "@Settled", "@SettledGeneric", "@Wait"],
+    "postDelay": 1000,
+    "maxTimes": 2147483647,
+    "exceededNext": ["@Uncertain"]
+  },
+  "Dismiss": {
+    "baseTask": "ClickCorner",
+    "next": ["@Ready", "@Activate", "@NoProxy", "@OrdinaryProxy", "@Unavailable"],
+    "sub": [],
+    "exceededNext": [],
+    "onErrorNext": ["@Uncertain"],
+    "reduceOtherTimes": [],
+    "postDelay": 1500
+  },
+  "NoProxy": {
+    "baseTask": "Annihilation@UnableToAgent2",
+    "template": "UnableToAgent2.png",
+    "next": [],
+    "sub": [],
+    "exceededNext": [],
+    "onErrorNext": [],
+    "reduceOtherTimes": [],
+    "action": "DoNothing"
+  },
+  "Ready": {
+    "baseTask": "UsePrts-AnnihilationSuccessCheck",
+    "template": "UsePrts-AnnihilationSuccess.png",
+    "next": [],
+    "sub": [],
+    "exceededNext": [],
+    "onErrorNext": ["@Uncertain"],
+    "reduceOtherTimes": [],
+    "action": "DoNothing"
+  },
+  "Unavailable": {
+    "algorithm": "JustReturn",
+    "next": []
+  },
+  "Settled": {
+    "baseTask": "EndOfActionAnnihilation",
+    "template": "EndOfActionAnnihilation.png",
+    "next": ["@Dismiss"],
+    "sub": [],
+    "exceededNext": [],
+    "onErrorNext": ["@Uncertain"],
+    "reduceOtherTimes": []
+  },
+  "LevelUp": {
+    "baseTask": "CheckLevelUp",
+    "template": "CheckLevelUp.png",
+    "next": ["@Record", "@LevelUp", "@Settled", "@SettledGeneric", "@Wait"],
+    "sub": [],
+    "exceededNext": [],
+    "onErrorNext": ["@Uncertain"],
+    "reduceOtherTimes": [],
+    "maxTimes": 5
+  },
+  "SettledGeneric": {
+    "baseTask": "EndOfAction",
+    "template": "EndOfAction.png",
+    "next": ["@Dismiss"],
+    "sub": [],
+    "exceededNext": [],
+    "onErrorNext": ["@Uncertain"],
+    "reduceOtherTimes": []
+  },
+  "Defeat": {
+    "baseTask": "FightMissionFailed",
+    "action": "DoNothing",
+    "next": [],
+    "onErrorNext": [],
+    "exceededNext": []
+  },
+  "Stage0": {
+    "algorithm": "OcrDetect",
+    "text": ["${stage}"],
+    "fullMatch": true,
+    "roi": [0, 0, 1280, 720],
+    "action": "DoNothing",
+    "next": []
+  }
+}

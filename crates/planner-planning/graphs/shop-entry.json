@@ -1,0 +1,13 @@
+{
+  "Entry": {
+    "algorithm": "MatchTemplate",
+    "template": "${template}",
+    "maskRange": [1, 255],
+    "templThreshold": 0.8,
+    "roi": [0, 0, 1280, 720],
+    "action": "ClickSelf",
+    "rectMove": "${rect_move}",
+    "postDelay": 2000,
+    "next": ["@ShopReady"]
+  }
+}

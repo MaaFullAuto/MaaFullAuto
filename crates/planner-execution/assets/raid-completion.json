@@ -1,0 +1,102 @@
+{
+  "Planner@Raid@Begin": {
+    "algorithm": "JustReturn",
+    "next": [
+      "Planner@Raid@ClickedCorrectStage",
+      "Planner@Raid@ClosePanel",
+      "Planner@Raid@StageNavigationBegin"
+    ]
+  },
+  "Planner@Raid@ClosePanel": {
+    "baseTask": "BattleStartPreFlag",
+    "action": "ClickRect",
+    "specificRect": [
+      600,
+      330,
+      1,
+      1
+    ],
+    "postDelay": 400,
+    "next": [
+      "Planner@Raid@StageNavigationBegin"
+    ]
+  },
+  "Planner@Raid@Completed": {
+    "algorithm": "MatchTemplate",
+    "action": "DoNothing",
+    "template": "custom-maa-planner/custom-maa-planner-raid-completed.png",
+    "method": "RGBCount",
+    "colorScales": [
+      [
+        [
+          180,
+          180,
+          180
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ]
+    ],
+    "colorWithClose": false,
+    "pureColor": false,
+    "templThreshold": 0.85,
+    "roi": [
+      1182,
+      78,
+      68,
+      74
+    ],
+    "next": []
+  },
+  "Planner@Raid@Incomplete": {
+    "algorithm": "MatchTemplate",
+    "action": "DoNothing",
+    "template": "custom-maa-planner/custom-maa-planner-raid-incomplete.png",
+    "method": "RGBCount",
+    "colorScales": [
+      [
+        [
+          60,
+          60,
+          60
+        ],
+        [
+          120,
+          120,
+          120
+        ]
+      ]
+    ],
+    "colorWithClose": false,
+    "pureColor": false,
+    "templThreshold": 0.85,
+    "roi": [
+      1182,
+      78,
+      68,
+      74
+    ],
+    "next": []
+  },
+  "Planner@Raid@Unknown": {
+    "algorithm": "JustReturn",
+    "action": "DoNothing",
+    "next": []
+  },
+  "Planner@Raid@ClickStageName": {
+    "text": []
+  },
+  "Planner@Raid@ClickedCorrectStage": {
+    "text": [],
+    "action": "DoNothing",
+    "postDelay": 300,
+    "next": [
+      "Planner@Raid@Completed",
+      "Planner@Raid@Incomplete",
+      "Planner@Raid@Unknown"
+    ]
+  }
+}

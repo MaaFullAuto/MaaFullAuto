@@ -1,0 +1,15 @@
+{
+  "Root": {
+    "algorithm": "JustReturn",
+    "next": ["@OpenOcr", "@OpenTemplate"]
+  },
+  "OpenOcr": {
+    "$inherit": "SS-OpenOcr",
+    "text": "${text}",
+    "next": "${next}"
+  },
+  "OpenTemplate": {
+    "$inherit": "SS-Open",
+    "next": "${next}"
+  }
+}

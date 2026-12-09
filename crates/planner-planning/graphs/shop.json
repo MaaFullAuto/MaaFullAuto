@@ -1,0 +1,18 @@
+{
+  "Direct": {
+    "algorithm": "JustReturn",
+    "next": "${direct}"
+  },
+  "DirectMiss": {
+    "algorithm": "JustReturn",
+    "next": []
+  },
+  "ShopReady": {
+    "algorithm": "MatchTemplate",
+    "template": "${shop_ready}",
+    "templThreshold": 0.8,
+    "roi": [0, 0, 1280, 720],
+    "action": "DoNothing",
+    "next": []
+  }
+}

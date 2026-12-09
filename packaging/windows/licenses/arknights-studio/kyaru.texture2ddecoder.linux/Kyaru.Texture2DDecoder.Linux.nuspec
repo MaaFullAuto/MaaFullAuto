@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Kyaru.Texture2DDecoder.Linux</id>
+    <version>0.1.0</version>
+    <title>Texture2DDecoder Linux Native</title>
+    <authors>Kiruya Momochi</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/KiruyaMomochi/Texture2DDecoder</projectUrl>
+    <description>Linux Native library for Texture2DDecoder.</description>
+    <tags>unity native linux</tags>
+    <repository url="https://github.com/KiruyaMomochi/Texture2DDecoder" />
+    <dependencies>
+      <group targetFramework=".NETStandard1.0" />
+    </dependencies>
+  </metadata>
+</package>

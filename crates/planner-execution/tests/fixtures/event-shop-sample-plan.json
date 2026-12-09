@@ -1,0 +1,710 @@
+{
+  "activity_id": "act55side",
+  "key": "TL",
+  "name": "时间啊，向前！",
+  "fingerprint": "4b8143bf5d54db0925d9f6ecdfe5b796f827469378e957eadd0d079eb6e74a79",
+  "catalog_commit": "e0cd8f274ffbcf57ed0b0684cb681620478ffe0e",
+  "catalog_complete": true,
+  "zones": [
+    "act55side_zone1",
+    "act55side_zone2",
+    "act55side_zone3"
+  ],
+  "required": [
+    [
+      "act55side_01",
+      false
+    ],
+    [
+      "act55side_02",
+      false
+    ],
+    [
+      "act55side_03",
+      false
+    ],
+    [
+      "act55side_04",
+      false
+    ],
+    [
+      "act55side_05",
+      false
+    ],
+    [
+      "act55side_06",
+      false
+    ],
+    [
+      "act55side_07",
+      false
+    ],
+    [
+      "act55side_08",
+      false
+    ],
+    [
+      "act55side_09",
+      false
+    ],
+    [
+      "act55side_10",
+      false
+    ],
+    [
+      "act55side_ex01",
+      false
+    ],
+    [
+      "act55side_ex01",
+      true
+    ],
+    [
+      "act55side_ex02",
+      false
+    ],
+    [
+      "act55side_ex02",
+      true
+    ],
+    [
+      "act55side_ex03",
+      false
+    ],
+    [
+      "act55side_ex03",
+      true
+    ],
+    [
+      "act55side_ex04",
+      false
+    ],
+    [
+      "act55side_ex04",
+      true
+    ],
+    [
+      "act55side_ex05",
+      false
+    ],
+    [
+      "act55side_ex05",
+      true
+    ],
+    [
+      "act55side_ex06",
+      false
+    ],
+    [
+      "act55side_ex06",
+      true
+    ],
+    [
+      "act55side_ex07",
+      false
+    ],
+    [
+      "act55side_ex07",
+      true
+    ],
+    [
+      "act55side_ex08",
+      false
+    ],
+    [
+      "act55side_ex08",
+      true
+    ],
+    [
+      "act55side_s01",
+      false
+    ],
+    [
+      "act55side_s01",
+      true
+    ],
+    [
+      "act55side_s02",
+      false
+    ],
+    [
+      "act55side_s02",
+      true
+    ],
+    [
+      "act55side_s03",
+      false
+    ],
+    [
+      "act55side_s03",
+      true
+    ],
+    [
+      "act55side_s04",
+      false
+    ],
+    [
+      "act55side_s04",
+      true
+    ],
+    [
+      "act55side_st04",
+      false
+    ],
+    [
+      "act55side_tr01",
+      false
+    ]
+  ],
+  "completed": [
+    [
+      "act55side_01",
+      false
+    ],
+    [
+      "act55side_02",
+      false
+    ],
+    [
+      "act55side_03",
+      false
+    ],
+    [
+      "act55side_04",
+      false
+    ],
+    [
+      "act55side_05",
+      false
+    ],
+    [
+      "act55side_06",
+      false
+    ],
+    [
+      "act55side_07",
+      false
+    ],
+    [
+      "act55side_08",
+      false
+    ],
+    [
+      "act55side_09",
+      false
+    ],
+    [
+      "act55side_10",
+      false
+    ],
+    [
+      "act55side_ex01",
+      false
+    ],
+    [
+      "act55side_ex01",
+      true
+    ],
+    [
+      "act55side_ex02",
+      false
+    ],
+    [
+      "act55side_ex02",
+      true
+    ],
+    [
+      "act55side_ex03",
+      false
+    ],
+    [
+      "act55side_ex03",
+      true
+    ],
+    [
+      "act55side_ex04",
+      false
+    ],
+    [
+      "act55side_ex04",
+      true
+    ],
+    [
+      "act55side_ex05",
+      false
+    ],
+    [
+      "act55side_ex05",
+      true
+    ],
+    [
+      "act55side_ex06",
+      false
+    ],
+    [
+      "act55side_ex06",
+      true
+    ],
+    [
+      "act55side_ex07",
+      false
+    ],
+    [
+      "act55side_ex07",
+      true
+    ],
+    [
+      "act55side_ex08",
+      false
+    ],
+    [
+      "act55side_ex08",
+      true
+    ],
+    [
+      "act55side_s01",
+      false
+    ],
+    [
+      "act55side_s01",
+      true
+    ],
+    [
+      "act55side_s02",
+      false
+    ],
+    [
+      "act55side_s02",
+      true
+    ],
+    [
+      "act55side_s03",
+      false
+    ],
+    [
+      "act55side_s03",
+      true
+    ],
+    [
+      "act55side_s04",
+      false
+    ],
+    [
+      "act55side_s04",
+      true
+    ],
+    [
+      "act55side_st01",
+      false
+    ],
+    [
+      "act55side_st02",
+      false
+    ],
+    [
+      "act55side_st03",
+      false
+    ],
+    [
+      "act55side_st04",
+      false
+    ],
+    [
+      "act55side_tr01",
+      false
+    ]
+  ],
+  "missing": [
+    [
+      "act55side_s03",
+      true
+    ],
+    [
+      "act55side_s04",
+      false
+    ],
+    [
+      "act55side_s04",
+      true
+    ]
+  ],
+  "blacklist": [
+    "模组增补仪",
+    "模组增补条",
+    "家具零件"
+  ],
+  "available_from": 1793505600,
+  "available_until": 1795291199,
+  "all_regions_from": 1794729600,
+  "all_regions_until": 1795291200,
+  "activity_labels": [
+    "时间啊，向前！",
+    "残照终尽",
+    "长冬初青",
+    "世纪之春"
+  ],
+  "mission_texts": [
+    "通关TL-1",
+    "通关TL-2",
+    "通关TL-3",
+    "通关TL-4",
+    "通关TL-5",
+    "通关TL-6",
+    "以3星评价完成TL-6",
+    "通关TL-7",
+    "以3星评价完成TL-7",
+    "通关TL-8",
+    "以3星评价完成TL-8",
+    "通关TL-9",
+    "以3星评价完成TL-9",
+    "通关TL-10",
+    "以3星评价完成TL-10",
+    "通关TL-EX-1",
+    "通关TL-EX-2",
+    "通关TL-EX-3",
+    "通关TL-EX-4",
+    "通关TL-EX-5",
+    "通关TL-EX-6",
+    "通关TL-EX-7",
+    "通关TL-EX-8",
+    "通关TL-EX-8突袭模式",
+    "以3星评价完成TL-S-1",
+    "以3星评价完成TL-S-2",
+    "以3星评价完成TL-S-3",
+    "以3星评价完成TL-S-4",
+    "通关活动关卡15次,不含教学关",
+    "通关活动关卡45次,不含教学关",
+    "通关活动关卡85次,不含教学关"
+  ],
+  "mission_page_source": {
+    "table": "activity_table.missionData",
+    "catalog_commit": "e0cd8f274ffbcf57ed0b0684cb681620478ffe0e",
+    "activity_id": "act55side",
+    "mission_ids": [
+      "55sideActivity_1",
+      "55sideActivity_2",
+      "55sideActivity_3",
+      "55sideActivity_4",
+      "55sideActivity_5",
+      "55sideActivity_6",
+      "55sideActivity_7",
+      "55sideActivity_8",
+      "55sideActivity_9",
+      "55sideActivity_10",
+      "55sideActivity_11",
+      "55sideActivity_12",
+      "55sideActivity_13",
+      "55sideActivity_14",
+      "55sideActivity_15",
+      "55sideActivity_16",
+      "55sideActivity_17",
+      "55sideActivity_18",
+      "55sideActivity_19",
+      "55sideActivity_20",
+      "55sideActivity_21",
+      "55sideActivity_22",
+      "55sideActivity_23",
+      "55sideActivity_24",
+      "55sideActivity_25",
+      "55sideActivity_26",
+      "55sideActivity_27",
+      "55sideActivity_28",
+      "55sideActivity_29",
+      "55sideActivity_30",
+      "55sideActivity_31"
+    ]
+  },
+  "navigation_assets": {
+    "entries": {
+      "missions": [
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-d9b7bc57029d362295d9a747.png",
+          "rectMove": [
+            91,
+            39,
+            1,
+            1
+          ],
+          "size": [
+            182,
+            79
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-3b71fec82fc11ef3b9b605c9.png",
+          "rectMove": [
+            68,
+            29,
+            1,
+            1
+          ],
+          "size": [
+            136,
+            59
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-387064719041f49247622a7d.png",
+          "rectMove": [
+            60,
+            26,
+            1,
+            1
+          ],
+          "size": [
+            121,
+            53
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-7fe69bce48672206eb709cdb.png",
+          "rectMove": [
+            45,
+            20,
+            1,
+            1
+          ],
+          "size": [
+            91,
+            40
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-db98b9945526e095317f76f6.png",
+          "rectMove": [
+            102,
+            52,
+            1,
+            1
+          ],
+          "size": [
+            205,
+            105
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-284e2621716087f8805b6142.png",
+          "rectMove": [
+            77,
+            39,
+            1,
+            1
+          ],
+          "size": [
+            154,
+            79
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-71d412f519bbb5e77c4659ff.png",
+          "rectMove": [
+            68,
+            35,
+            1,
+            1
+          ],
+          "size": [
+            137,
+            70
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-73cee152fdfbc95f01c57cb7.png",
+          "rectMove": [
+            51,
+            26,
+            1,
+            1
+          ],
+          "size": [
+            102,
+            52
+          ]
+        }
+      ],
+      "shop": [
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-ec71b24671ed60752ee06320.png",
+          "rectMove": [
+            100,
+            53,
+            1,
+            1
+          ],
+          "size": [
+            201,
+            106
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-2938f88d8e5694d6c8fc224a.png",
+          "rectMove": [
+            75,
+            40,
+            1,
+            1
+          ],
+          "size": [
+            151,
+            80
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-e50485aa8ab48ac120bd5785.png",
+          "rectMove": [
+            67,
+            35,
+            1,
+            1
+          ],
+          "size": [
+            134,
+            71
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-dccb046594a803ca1189bcca.png",
+          "rectMove": [
+            50,
+            26,
+            1,
+            1
+          ],
+          "size": [
+            100,
+            53
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-352ab847b1944434885b6e6b.png",
+          "rectMove": [
+            94,
+            67,
+            1,
+            1
+          ],
+          "size": [
+            189,
+            135
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-002e5c4f9ede67643e66c353.png",
+          "rectMove": [
+            71,
+            50,
+            1,
+            1
+          ],
+          "size": [
+            142,
+            101
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-cb52d66a701da3b871891172.png",
+          "rectMove": [
+            63,
+            45,
+            1,
+            1
+          ],
+          "size": [
+            126,
+            90
+          ]
+        },
+        {
+          "template": "custom-maa-planner/custom-maa-planner-nav-281bef806c68905eafca46f1.png",
+          "rectMove": [
+            47,
+            34,
+            1,
+            1
+          ],
+          "size": [
+            94,
+            68
+          ]
+        }
+      ]
+    },
+    "shop_ready": [
+      "custom-maa-planner/custom-maa-planner-nav-126b82b98af33e8aeb1cabc0.png",
+      "custom-maa-planner/custom-maa-planner-nav-1460a32b3425eef7574140a0.png",
+      "custom-maa-planner/custom-maa-planner-nav-1cbc8c6333572a174423dd66.png",
+      "custom-maa-planner/custom-maa-planner-nav-4a1a13c736a507254c4a9078.png",
+      "custom-maa-planner/custom-maa-planner-nav-65568cd9036293c33ed56617.png",
+      "custom-maa-planner/custom-maa-planner-nav-6c90ce10721d18bd4f0a30bd.png",
+      "custom-maa-planner/custom-maa-planner-nav-a6963523a092884e3b5de9c1.png",
+      "custom-maa-planner/custom-maa-planner-nav-b1e2b5aa8e4248ad8686d29b.png",
+      "custom-maa-planner/custom-maa-planner-nav-b57c9863ee410006d3782fda.png",
+      "custom-maa-planner/custom-maa-planner-nav-d4b1dd5706e735cff214ee05.png",
+      "custom-maa-planner/custom-maa-planner-nav-d5abb2b7e05ca8bf19ceeaa3.png",
+      "custom-maa-planner/custom-maa-planner-nav-d988f50267b00158e8ec3bfb.png"
+    ],
+    "images": {},
+    "source": {
+      "revision": "masked-sprites-rust-2",
+      "ui_id": "act55side",
+      "activity_id": "act55side",
+      "snapshot": "fea258ad2f66b23939396abc01be9d97332f6911ff3c8258e7781ba16547c0be",
+      "res_version": "26-11-13-06-37-23-89286612",
+      "manifest_sha256": "3baecbb72a068070e64b4d2b677c2346cd6f6a48f9480a1204b36242483a9383",
+      "sprites": {
+        "dyn/activity/[uc]act55side/prefabs/act55side_activity_stage/bg_mission.png": "11fefc3e963d4ce98ed728e14daac8c623013e28e20698f1fcd847e446f9e176",
+        "dyn/activity/[uc]act55side/prefabs/act55side_activity_stage/bg_mission_02.png": "fef58d652e16c8d2dca15fb62d17e1efe3afe22434cf884b5b87040d5faaf313",
+        "dyn/activity/[uc]act55side/prefabs/act55side_activity_stage/bg_shop.png": "ba4da1343ed48b4c8c9b246b7b17fd1a1cc2733072b9c6bfedfa51ad2ef61ca7",
+        "dyn/activity/[uc]act55side/prefabs/act55side_activity_stage/bg_shop_02.png": "06090e5799fdf74c13ea1a076d46d932eaf3a96e0cf67f72151d6fbeb3b23c78",
+        "dyn/activity/[uc]act55side/prefabs/shop/title_shop_act55side/img_bkg.png": "54a4824037ab4095b5a4e61bbc2e0ef292b50ad77bb78b2ece7c44b7e6ec5832"
+      },
+      "shop_patches": [
+        [
+          640,
+          32,
+          128,
+          64
+        ],
+        [
+          928,
+          0,
+          128,
+          64
+        ],
+        [
+          896,
+          64,
+          128,
+          64
+        ]
+      ]
+    }
+  },
+  "navigation_revision": "2026-11-12.4:3998d0999d535528170d77bf480a1a109bfd4bf72d0cef7a7028c38514b95b5e",
+  "navigation_status": "untried",
+  "claim_roi": null,
+  "eligibility": "stages_incomplete",
+  "materials": [
+    {
+      "item_id": "31113",
+      "target": 100,
+      "stock": 181,
+      "exempt": false
+    },
+    {
+      "item_id": "31083",
+      "target": 100,
+      "stock": 446,
+      "exempt": false
+    },
+    {
+      "item_id": "31043",
+      "target": 100,
+      "stock": 314,
+      "exempt": false
+    }
+  ],
+  "materials_complete": true,
+  "shop_completed": false,
+  "garbage": false
+}

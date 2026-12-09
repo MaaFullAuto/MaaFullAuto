@@ -1,0 +1,79 @@
+{
+  "Home": {
+    "$inherit": "Home",
+    "action": "DoNothing",
+    "sub": ["Terminal-Entry"],
+    "next": ["@ProtocolTab", "@OpenProtocolTab"]
+  },
+  "Navigate": {
+    "algorithm": "JustReturn",
+    "next": ["@Saved", "@Locked", "@Tutorial", "@Ready", "@Lobby", "@ProtocolTab", "@OpenProtocolTab", "@ToHome"]
+  },
+  "OpenProtocolTab": {
+    "$inherit": "GoTerminalStopflag",
+    "action": "ClickRect",
+    "specificRect": [1174, 651, 24, 35],
+    "postDelay": 550,
+    "next": ["@ProtocolTab"]
+  },
+  "ProtocolTab": {
+    "algorithm": "OcrDetect",
+    "text": ["卫戍协议"],
+    "fullMatch": true,
+    "roi": [1110, 637, 145, 70],
+    "action": "DoNothing",
+    "next": ["@OpenProtocol"]
+  },
+  "OpenProtocol": {
+    "algorithm": "OcrDetect",
+    "text": ["模拟开放中"],
+    "fullMatch": true,
+    "roi": [965, 503, 237, 75],
+    "action": "ClickSelf",
+    "postDelay": 2200,
+    "next": ["@Saved", "@Locked", "@Tutorial", "@Ready", "@Lobby"]
+  },
+  "Lobby": {
+    "algorithm": "OcrDetect",
+    "text": ["协议数据库"],
+    "fullMatch": true,
+    "roi": [84, 165, 200, 85],
+    "action": "DoNothing",
+    "next": ["@Personal"]
+  },
+  "Personal": {
+    "algorithm": "OcrDetect",
+    "text": ["个人模拟"],
+    "fullMatch": true,
+    "roi": [885, 530, 186, 66],
+    "action": "ClickSelf",
+    "postDelay": 700,
+    "maxTimes": 2,
+    "next": ["@Saved", "@Locked", "@Tutorial", "@Ready", "@Personal"]
+  },
+  "Saved": {
+    "baseTask": "StrongholdProtocol@ReconnectAvailable",
+    "action": "DoNothing",
+    "next": []
+  },
+  "Locked": {
+    "algorithm": "OcrDetect",
+    "text": ["入门协议后解锁"],
+    "roi": [735, 628, 242, 68],
+    "action": "DoNothing",
+    "next": []
+  },
+  "Tutorial": {
+    "algorithm": "OcrDetect",
+    "text": ["可以和队友进行模拟训练", "联合模拟的场地"],
+    "roi": [207, 58, 747, 100],
+    "action": "DoNothing",
+    "next": []
+  },
+  "Ready": {
+    "baseTask": "StrongholdProtocol@Nav@EnterQuickly",
+    "template": "StrongholdProtocol@EnterIndependentQuickly.png",
+    "action": "DoNothing",
+    "next": []
+  }
+}

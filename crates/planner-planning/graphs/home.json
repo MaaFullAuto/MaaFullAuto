@@ -1,0 +1,80 @@
+{
+  "Home": {
+    "$inherit": "Home",
+    "next": [],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": []
+  },
+  "FromAnnihilation": {
+    "$inherit": "FromAnnihilation",
+    "next": ["@Home", "@FromAnnihilation", "@LeaveInfrast", "@Back", "@RecoverDefeat", "@RecoverSettlement"],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "template": "AnnihilationReturnFlag.png",
+    "maxTimes": 2
+  },
+  "LeaveInfrast": {
+    "algorithm": "OcrDetect",
+    "text": ["是否确认离开罗德岛基建"],
+    "roi": [360, 270, 560, 70],
+    "action": "DoNothing",
+    "maxTimes": 2,
+    "next": ["@ConfirmLeaveInfrast"]
+  },
+  "ConfirmLeaveInfrast": {
+    "$inherit": "ReturnConfirm",
+    "next": ["@Home", "@FromAnnihilation", "@LeaveInfrast", "@Back", "@RecoverDefeat", "@RecoverSettlement"],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "template": "PopupConfirm.png",
+    "maxTimes": 2
+  },
+  "Back": {
+    "$inherit": "Return",
+    "next": ["@Home", "@FromAnnihilation", "@LeaveInfrast", "@Back", "@RecoverDefeat", "@RecoverSettlement"],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "maxTimes": 12
+  },
+  "RecoverDefeat": {
+    "$inherit": "FightMissionFailed",
+    "next": ["@Home", "@FromAnnihilation", "@LeaveInfrast", "@Back", "@RecoverDefeat", "@RecoverSettlement"],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "action": "ClickSelf",
+    "maxTimes": 2
+  },
+  "RecoverSettlement": {
+    "$inherit": "EndOfAction",
+    "next": ["@DismissSettlement"],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "action": "DoNothing",
+    "maxTimes": 2
+  },
+  "DismissSettlement": {
+    "$inherit": "ClickCorner",
+    "next": ["@Home", "@FromAnnihilation", "@LeaveInfrast", "@Back", "@RecoverDefeat", "@RecoverSettlement"],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "maxTimes": 2
+  },
+  "ToHome": {
+    "algorithm": "JustReturn",
+    "next": ["@Home", "@FromAnnihilation", "@LeaveInfrast", "@Back", "@RecoverDefeat", "@RecoverSettlement"]
+  }
+}

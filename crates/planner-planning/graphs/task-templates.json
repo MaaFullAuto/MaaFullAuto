@@ -1,0 +1,38 @@
+{
+  "Home": [
+    "SwitchTheme@ToggleSettingsMenu.png",
+    "SwitchTheme@ToggleSettingsMenu-v2.png"
+  ],
+  "Fight": [
+    "SwitchTheme@ToggleSettingsMenu.png",
+    "SwitchTheme@ToggleSettingsMenu-v2.png"
+  ],
+  "Return": [
+    "Return.png",
+    "Return-White.png"
+  ],
+  "GoTerminalStopflag": "StageResource.png",
+  "SS-Open": [
+    "StageSideStory.png",
+    "StageActivity.png"
+  ],
+  "SS@Store@ClickItem": "SS@Store@ClickItem.png",
+  "StageDrops-Stars-2": "StageDrops-Stars-2.png",
+  "Annihilation": "StageAnnihilation.png",
+  "UsePrts-AnnihilationSuccessCheck": "UsePrts-AnnihilationSuccess.png",
+  "UsePrts-AnnihilationCheck": "UsePrts-Annihilation.png",
+  "Annihilation@UnableToAgent2": "UnableToAgent2.png",
+  "UsePrtsSuccessCheck": "UsePrtsSuccess.png",
+  "UseMedicine": "UseMedicine.png",
+  "UseStone": "UseStone.png",
+  "AnnihilationConfirm": "AnnihilationConfirm.png",
+  "AnnihilationPrtsRecordConfirm": "AnnihilationPrtsRecordConfirm.png",
+  "CheckLevelUp": "CheckLevelUp.png",
+  "EndOfActionAnnihilation": "EndOfActionAnnihilation.png",
+  "EndOfAction": "EndOfAction.png",
+  "BattleStartPlot": "BattleStartPlot.png",
+  "SkipBattlePlot": "SkipThePreBattlePlot.png",
+  "SkipBattlePlotConfirm": "SkipThePreBattlePlotConfirm.png",
+  "EndOfPlot": "EndOfPlot.png",
+  "AnnihilationReturn": "Return.png"
+}

@@ -1,0 +1,9 @@
+name = "example"
+enabled = false
+# 单账号运行默认取首条关联日程的模拟器，无关联时取账号名。
+# emulator = "MuMu示例"
+client = "Official"
+
+[[schemes]]
+id = "daily"
+tasks = ["fight", "credit", "recruit", "rewards"]

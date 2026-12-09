@@ -1,0 +1,218 @@
+{
+  "Home": {
+    "baseTask": "Home",
+    "template": ["SwitchTheme@ToggleSettingsMenu.png", "SwitchTheme@ToggleSettingsMenu-v2.png"],
+    "next": [],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": []
+  },
+  "Back": {
+    "baseTask": "Return",
+    "template": ["Return.png", "Return-White.png"],
+    "next": ["@Home", "@Back", "@RecoverDefeat", "@RecoverSettlement"],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "maxTimes": 12
+  },
+  "RecoverDefeat": {
+    "baseTask": "FightMissionFailed",
+    "next": ["@Home", "@Back", "@RecoverDefeat", "@RecoverSettlement"],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "action": "ClickSelf",
+    "maxTimes": 2
+  },
+  "RecoverSettlement": {
+    "baseTask": "EndOfAction",
+    "template": "EndOfAction.png",
+    "next": ["@DismissSettlement"],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "action": "DoNothing",
+    "maxTimes": 2
+  },
+  "DismissSettlement": {
+    "baseTask": "ClickCorner",
+    "next": ["@Home", "@Back", "@RecoverDefeat", "@RecoverSettlement"],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "maxTimes": 2
+  },
+  "ToHome": {
+    "algorithm": "JustReturn",
+    "next": ["@Home", "@Back", "@RecoverDefeat", "@RecoverSettlement"]
+  },
+  "EnterBase": {
+    "algorithm": "JustReturn",
+    "next": ["InfrastBegin"]
+  },
+  "Open": {
+    "algorithm": "JustReturn",
+    "next": ["@Facility", "@FacilityMini"]
+  },
+  "Facility": {
+    "template": "InfrastProcessing.png",
+    "roi": [0, 90, 1280, 600],
+    "action": "ClickSelf",
+    "postDelay": 1000,
+    "next": ["@RoomWorkbench"]
+  },
+  "FacilityMini": {
+    "template": "InfrastProcessingMini.png",
+    "roi": [0, 90, 1280, 600],
+    "action": "ClickSelf",
+    "postDelay": 1000,
+    "next": ["@RoomWorkbench"]
+  },
+  "Workshop": {
+    "baseTask": "MiniGame@MaterialSynthesis@Workshop",
+    "template": "ProcessingFlag.png",
+    "action": "DoNothing",
+    "next": [],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": []
+  },
+  "LowMood": {
+    "baseTask": "MiniGame@MaterialSynthesis@LowMood"
+  },
+  "Locked": {
+    "algorithm": "OcrDetect",
+    "text": ["尚未解锁", "解锁条件", "配方未解锁"],
+    "roi": [230, 100, 1050, 600],
+    "action": "DoNothing"
+  },
+  "Unavailable": {
+    "algorithm": "OcrDetect",
+    "text": ["材料不足", "原料不足", "龙门币不足"],
+    "roi": [600, 250, 680, 470],
+    "action": "DoNothing"
+  },
+  "NoOperator": {
+    "baseTask": "MiniGame@MaterialSynthesis@NoOperator",
+    "template": "ProcessingNoOperator.png",
+    "action": "DoNothing",
+    "next": [],
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": []
+  },
+  "Increase": {
+    "baseTask": "MiniGame@MaterialSynthesis@Increase",
+    "template": "ProcessingIncrease.png",
+    "next": [],
+    "onErrorNext": []
+  },
+  "Decrease": {
+    "baseTask": "MiniGame@MaterialSynthesis@Decrease",
+    "template": "ProcessingDecrease.png",
+    "next": [],
+    "onErrorNext": []
+  },
+  "Quantity": {
+    "baseTask": "NumberOcrReplace",
+    "text": [],
+    "roi": [1058, 319, 104, 89],
+    "isAscii": false,
+    "action": "DoNothing"
+  },
+  "Start": {
+    "baseTask": "MiniGame@MaterialSynthesis@Start",
+    "template": "ProcessingStart.png",
+    "next": ["@Obtain"],
+    "onErrorNext": []
+  },
+  "Obtain": {
+    "baseTask": "MiniGame@MaterialSynthesis@Obtain",
+    "template": "ItemObtainedIcon.png",
+    "next": ["@Workshop"],
+    "onErrorNext": []
+  },
+  "Probe": {
+    "algorithm": "JustReturn",
+    "next": ["@LowMood", "@NoOperator", "@Unavailable", "@Workshop"]
+  },
+  "OpenRecipeList": {
+    "baseTask": "MiniGame@MaterialSynthesis@Workshop",
+    "template": "ProcessingFlag.png",
+    "action": "ClickRect",
+    "specificRect": [584, 451, 53, 51],
+    "postDelay": 800,
+    "next": []
+  },
+  "RecipeList": {
+    "baseTask": "MiniGame@MaterialSynthesis@Workshop",
+    "template": "ProcessingFlag.png",
+    "action": "ClickRect",
+    "specificRect": [584, 451, 53, 51],
+    "postDelay": 800,
+    "next": ["@EliteMaterials"]
+  },
+  "Scroll": {
+    "algorithm": "JustReturn",
+    "action": "Swipe",
+    "specificRect": [1140, 580, 1, 1],
+    "rectMove": [1140, 220, 1, 1],
+    "specialParams": [400, 3, 37, 1],
+    "postDelay": 700
+  },
+  "Top": {
+    "algorithm": "JustReturn",
+    "action": "Swipe",
+    "specificRect": [1140, 220, 1, 1],
+    "rectMove": [1140, 590, 1, 1],
+    "specialParams": [150, 0, 10, 10],
+    "postDelay": 400
+  },
+  "RoomWorkbench": {
+    "algorithm": "OcrDetect",
+    "text": ["设施信息"],
+    "fullMatch": true,
+    "roi": [0, 150, 145, 91],
+    "action": "ClickRect",
+    "specificRect": [42, 590, 86, 69],
+    "postDelay": 800
+  },
+  "BuildingMaterials": {
+    "algorithm": "OcrDetect",
+    "text": ["基建材料"],
+    "fullMatch": true,
+    "roi": [20, 90, 200, 95],
+    "action": "ClickSelf",
+    "postDelay": 550
+  },
+  "EliteMaterials": {
+    "algorithm": "OcrDetect",
+    "text": ["精英材料"],
+    "fullMatch": true,
+    "roi": [20, 180, 200, 90],
+    "action": "ClickSelf",
+    "postDelay": 550
+  },
+  "SkillSummaries": {
+    "algorithm": "OcrDetect",
+    "text": ["技巧概要"],
+    "fullMatch": true,
+    "roi": [20, 275, 200, 100],
+    "action": "ClickSelf",
+    "postDelay": 550
+  },
+  "Chips": {
+    "algorithm": "OcrDetect",
+    "text": ["芯片"],
+    "fullMatch": true,
+    "roi": [20, 365, 200, 100],
+    "action": "ClickSelf",
+    "postDelay": 550
+  }
+}

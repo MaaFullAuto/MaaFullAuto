@@ -1,0 +1,185 @@
+{
+  "commit": "e0cd8f274ffbcf57ed0b0684cb681620478ffe0e",
+  "stages": {
+    "act55side_st01": {
+      "stageId": "act55side_st01",
+      "code": "TL-ST-1",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "main_01-10",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_tr01": {
+      "stageId": "act55side_tr01",
+      "code": "TL-TR-1",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_st01",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_01": {
+      "stageId": "act55side_01",
+      "code": "TL-1",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_tr01",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_02": {
+      "stageId": "act55side_02",
+      "code": "TL-2",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_01",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_03": {
+      "stageId": "act55side_03",
+      "code": "TL-3",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_02",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_04": {
+      "stageId": "act55side_04",
+      "code": "TL-4",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_03",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_st02": {
+      "stageId": "act55side_st02",
+      "code": "TL-ST-2",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_04",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_05": {
+      "stageId": "act55side_05",
+      "code": "TL-5",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_st02",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_06": {
+      "stageId": "act55side_06",
+      "code": "TL-6",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_05",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_07": {
+      "stageId": "act55side_07",
+      "code": "TL-7",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_06",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_st03": {
+      "stageId": "act55side_st03",
+      "code": "TL-ST-3",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_07",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_08": {
+      "stageId": "act55side_08",
+      "code": "TL-8",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_st03",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_09": {
+      "stageId": "act55side_09",
+      "code": "TL-9",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_08",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_10": {
+      "stageId": "act55side_10",
+      "code": "TL-10",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_09",
+          "completeState": "PASS"
+        }
+      ]
+    },
+    "act55side_st04": {
+      "stageId": "act55side_st04",
+      "code": "TL-ST-4",
+      "zoneId": "act55side_zone1",
+      "difficulty": "NORMAL",
+      "unlockCondition": [
+        {
+          "stageId": "act55side_10",
+          "completeState": "PASS"
+        }
+      ]
+    }
+  }
+}

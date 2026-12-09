@@ -1,0 +1,21 @@
+[package]
+name = "planner-assets"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+planner-runtime = { path = "../planner-runtime" }
+planner-planning = { path = "../planner-planning" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+hex.workspace = true
+fs2.workspace = true
+tempfile.workspace = true
+zip = { version = "2", default-features = false, features = ["deflate"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+md-5 = "0.10"
+url = "2"
+unicode-casefold = "0.2"

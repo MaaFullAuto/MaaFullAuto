@@ -1,0 +1,12 @@
+{
+  "Terminal": {
+    "$inherit": "Fight",
+    "next": ["@TerminalReady"]
+  },
+  "TerminalReady": {
+    "$inherit": "GoTerminalStopflag",
+    "roi": [0, 0, 1280, 720],
+    "action": "DoNothing",
+    "next": []
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "Navigate": {
+    "algorithm": "JustReturn",
+    "next": ["@TodoAvailable", "@NoTodo", "@OpenTerminal", "@Back"]
+  },
+  "Back": {
+    "$inherit": "ReturnButton",
+    "template": ["Return.png", "Return-White.png"],
+    "maxTimes": 8,
+    "onErrorNext": [],
+    "next": ["@TodoAvailable", "@NoTodo", "@OpenTerminal", "@Back"]
+  },
+  "OpenTerminal": {
+    "$inherit": "Home",
+    "action": "DoNothing",
+    "sub": ["Terminal-Entry"],
+    "next": ["@TodoAvailable", "@NoTodo"]
+  },
+  "TodoAvailable": {
+    "algorithm": "OcrDetect",
+    "text": ["数据增补条", "数据增补仪"],
+    "fullMatch": true,
+    "roi": [975, 80, 285, 305],
+    "action": "DoNothing",
+    "next": []
+  },
+  "Todo": {
+    "baseTask": "@TodoAvailable",
+    "action": "ClickSelf",
+    "postDelay": 900,
+    "next": ["@MapLabel", "@CollapsePanel"]
+  },
+  "NoTodo": {
+    "algorithm": "OcrDetect",
+    "text": ["终端"],
+    "fullMatch": true,
+    "roi": [33, 640, 132, 64],
+    "action": "DoNothing",
+    "next": []
+  },
+  "CollapsePanel": {
+    "algorithm": "OcrDetect",
+    "text": ["当期定向导能元件"],
+    "roi": [688, 318, 565, 57],
+    "action": "ClickRect",
+    "specificRect": [1209, 330, 32, 28],
+    "postDelay": 650,
+    "maxTimes": 1,
+    "next": ["@MapLabel"]
+  },
+  "MapLabel": {
+    "algorithm": "OcrDetect",
+    "text": ["${stage}"],
+    "fullMatch": true,
+    "action": "ClickSelf",
+    "roi": [310, 160, 610, 328],
+    "rectMove": [-172, 34, 24, 22],
+    "postDelay": 900,
+    "next": ["@MapDetail"]
+  },
+  "MapDetail": {
+    "algorithm": "OcrDetect",
+    "text": ["${stage}"],
+    "fullMatch": true,
+    "action": "DoNothing",
+    "roi": [70, 99, 515, 115],
+    "next": ["@Start"]
+  },
+  "Start": {
+    "baseTask": "SSSBegin",
+    "postDelay": 750,
+    "next": ["@EmergencyDebuffConfirm", "@Buff", "@BuffScroll"]
+  },
+  "EmergencyDebuffConfirm": {
+    "algorithm": "OcrDetect",
+    "text": ["确认完毕"],
+    "roi": [1030, 610, 230, 95],
+    "action": "ClickSelf",
+    "postDelay": 750,
+    "next": ["@Buff", "@BuffScroll"]
+  },
+  "Buff": {
+    "baseTask": "SSSBuffChoose",
+    "text": ["${buff}"],
+    "fullMatch": true,
+    "postDelay": 400,
+    "next": ["@BuffConfirm"]
+  },
+  "BuffScroll": {
+    "algorithm": "OcrDetect",
+    "text": ["选择定向导能元件"],
+    "roi": [400, 15, 330, 68],
+    "action": "Swipe",
+    "specificRect": [1060, 355, 20, 10],
+    "rectMove": [390, 355, 20, 10],
+    "postDelay": 500,
+    "maxTimes": 5,
+    "next": ["@Buff", "@BuffScroll"]
+  },
+  "BuffConfirm": {
+    "baseTask": "SSSBuffChooseConfirm",
+    "postDelay": 700,
+    "next": ["@Equipment"]
+  },
+  "Equipment": {
+    "algorithm": "OcrDetect",
+    "text": ["请确认战术装备配置"],
+    "roi": [400, 15, 380, 68],
+    "action": "DoNothing",
+    "next": []
+  },
+  "FinishEquipment": {
+    "algorithm": "JustReturn",
+    "next": ["@StrategyVerified", "@ChangeStrategy"]
+  },
+  "ChangeStrategy": {
+    "algorithm": "OcrDetect",
+    "text": ["更换策略"],
+    "roi": [30, 575, 160, 59],
+    "action": "ClickSelf",
+    "postDelay": 400,
+    "next": ["@Strategy"]
+  },
+  "Strategy": {
+    "algorithm": "OcrDetect",
+    "text": ["${strategy}"],
+    "fullMatch": true,
+    "roi": [335, 442, 600, 60],
+    "action": "ClickSelf",
+    "postDelay": 500,
+    "next": ["@DismissStrategy"]
+  },
+  "DismissStrategy": {
+    "algorithm": "OcrDetect",
+    "text": ["请选择干员的调配方式"],
+    "roi": [445, 78, 382, 65],
+    "action": "ClickRect",
+    "specificRect": [1155, 530, 35, 32],
+    "postDelay": 600,
+    "next": ["@StrategyVerified"]
+  },
+  "StrategyVerified": {
+    "algorithm": "OcrDetect",
+    "text": ["${strategy}"],
+    "roi": [188, 581, 230, 53],
+    "action": "DoNothing",
+    "next": ["@EquipmentConfirm"]
+  },
+  "EquipmentConfirm": {
+    "baseTask": "SSSEquipmentConfirm",
+    "action": "ClickRect",
+    "specificRect": [1128, 635, 36, 25],
+    "postDelay": 850,
+    "maxTimes": 3,
+    "next": ["@Team", "@EquipmentConfirm"]
+  },
+  "Team": {
+    "baseTask": "SSSTeamConfirm",
+    "action": "DoNothing",
+    "next": []
+  },
+  "ToggleEquipment0": {
+    "baseTask": "@Equipment",
+    "action": "ClickRect",
+    "specificRect": [225, 149, 12, 12],
+    "postDelay": 200
+  },
+  "ToggleEquipment1": {
+    "baseTask": "@Equipment",
+    "action": "ClickRect",
+    "specificRect": [540, 149, 12, 12],
+    "postDelay": 200
+  },
+  "ToggleEquipment2": {
+    "baseTask": "@Equipment",
+    "action": "ClickRect",
+    "specificRect": [855, 149, 12, 12],
+    "postDelay": 200
+  },
+  "ToggleEquipment3": {
+    "baseTask": "@Equipment",
+    "action": "ClickRect",
+    "specificRect": [1170, 149, 12, 12],
+    "postDelay": 200
+  },
+  "ToggleEquipment4": {
+    "baseTask": "@Equipment",
+    "action": "ClickRect",
+    "specificRect": [225, 378, 12, 12],
+    "postDelay": 200
+  },
+  "ToggleEquipment5": {
+    "baseTask": "@Equipment",
+    "action": "ClickRect",
+    "specificRect": [540, 378, 12, 12],
+    "postDelay": 200
+  },
+  "ToggleEquipment6": {
+    "baseTask": "@Equipment",
+    "action": "ClickRect",
+    "specificRect": [855, 378, 12, 12],
+    "postDelay": 200
+  },
+  "ToggleEquipment7": {
+    "baseTask": "@Equipment",
+    "action": "ClickRect",
+    "specificRect": [1170, 378, 12, 12],
+    "postDelay": 200
+  },
+  "TodoToHome": {
+    "baseTask": "@TodoAvailable",
+    "action": "ClickSelf",
+    "postDelay": 900,
+    "next": ["@SssHomeCollapse", "@SssHome"]
+  },
+  "OpenRegularAffairs": {
+    "algorithm": "OcrDetect",
+    "text": ["终端"],
+    "fullMatch": true,
+    "roi": [33, 640, 132, 64],
+    "action": "ClickRect",
+    "specificRect": [615, 650, 50, 50],
+    "postDelay": 900,
+    "next": ["@EnterSssFromAffairs"]
+  },
+  "EnterSssFromAffairs": {
+    "algorithm": "OcrDetect",
+    "text": ["保全派驻"],
+    "roi": [915, 310, 230, 75],
+    "action": "ClickRect",
+    "specificRect": [940, 560, 160, 45],
+    "postDelay": 900,
+    "next": ["@SssHomeCollapse", "@SssHome"]
+  },
+  "SssHomeCollapse": {
+    "baseTask": "@CollapsePanel",
+    "next": ["@SssHome"]
+  },
+  "SssHome": {
+    "algorithm": "OcrDetect",
+    "text": ["周期任务"],
+    "roi": [960, 145, 290, 70],
+    "action": "DoNothing",
+    "next": []
+  },
+  "OpenMap": {
+    "algorithm": "JustReturn",
+    "next": ["@CollapseForMap", "@MapToDetail"]
+  },
+  "CollapseForMap": {
+    "baseTask": "@CollapsePanel",
+    "next": ["@MapToDetail"]
+  },
+  "MapToDetail": {
+    "baseTask": "@MapLabel",
+    "next": ["@MapDetailReady", "@LeavePausedRun"]
+  },
+  "LeavePausedRun": {
+    "algorithm": "OcrDetect",
+    "text": ["离开任务"],
+    "roi": [20, 15, 220, 68],
+    "action": "ClickSelf",
+    "postDelay": 700,
+    "next": ["@ConfirmLeavePaused"]
+  },
+  "ConfirmLeavePaused": {
+    "algorithm": "OcrDetect",
+    "text": ["离开任务"],
+    "roi": [330, 285, 620, 95],
+    "action": "ClickRect",
+    "specificRect": [820, 480, 50, 35],
+    "postDelay": 1200,
+    "next": ["@MapDetailReady", "@OpenMap"]
+  },
+  "MapDetailReady": {
+    "baseTask": "@MapDetail",
+    "next": []
+  },
+  "DetectMode": {
+    "algorithm": "JustReturn",
+    "next": ["@ModeIsStandard", "@ModeIsEmergency", "@ModeIsEmergencyCond"]
+  },
+  "ModeIsStandard": {
+    "algorithm": "OcrDetect",
+    "text": ["周期清理记录"],
+    "roi": [980, 10, 260, 75],
+    "action": "DoNothing",
+    "next": []
+  },
+  "ModeIsEmergency": {
+    "algorithm": "OcrDetect",
+    "text": ["标准补给模式"],
+    "roi": [795, 615, 210, 68],
+    "action": "DoNothing",
+    "next": []
+  },
+  "ModeIsEmergencyCond": {
+    "algorithm": "OcrDetect",
+    "text": ["应急补给条件"],
+    "roi": [45, 215, 230, 65],
+    "action": "DoNothing",
+    "next": []
+  },
+  "ToggleMode": {
+    "algorithm": "JustReturn",
+    "action": "ClickRect",
+    "specificRect": [860, 635, 80, 30],
+    "postDelay": 900,
+    "next": []
+  },
+  "ToggleProxy": {
+    "algorithm": "JustReturn",
+    "action": "ClickRect",
+    "specificRect": [1080, 575, 80, 22],
+    "postDelay": 600,
+    "next": []
+  },
+  "StartProxy": {
+    "baseTask": "SSSBegin",
+    "postDelay": 1200,
+    "next": ["@ProxyInsufficient", "@ProxyConfirm", "@ProxyDone"]
+  },
+  "ProxyInsufficient": {
+    "algorithm": "OcrDetect",
+    "text": ["不足", "无法使用"],
+    "roi": [300, 200, 680, 320],
+    "action": "DoNothing",
+    "next": []
+  },
+  "ProxyConfirm": {
+    "algorithm": "OcrDetect",
+    "text": ["确认", "确定"],
+    "roi": [640, 400, 420, 220],
+    "action": "ClickSelf",
+    "postDelay": 1800,
+    "maxTimes": 2,
+    "next": ["@ProxyDone", "@ProxyInsufficient"]
+  },
+  "ProxyDone": {
+    "algorithm": "OcrDetect",
+    "text": ["获得物资", "报酬", "行动结束", "点击任意位置"],
+    "roi": [200, 120, 880, 520],
+    "action": "ClickRect",
+    "specificRect": [640, 640, 40, 20],
+    "postDelay": 900,
+    "maxTimes": 5,
+    "next": ["@MapDetailReady", "@SssHome", "@ProxyDone"]
+  },
+  "ReturnToSssHome": {
+    "algorithm": "JustReturn",
+    "next": ["@SssHome", "@BackToSssHome"]
+  },
+  "BackToSssHome": {
+    "$inherit": "ReturnButton",
+    "template": ["Return.png", "Return-White.png"],
+    "postDelay": 900,
+    "maxTimes": 5,
+    "onErrorNext": [],
+    "next": ["@SssHome", "@BackToSssHome"]
+  },
+  "MissionClaimable": {
+    "algorithm": "OcrDetect",
+    "text": ["可领取"],
+    "roi": [945, 138, 120, 48],
+    "action": "DoNothing",
+    "next": []
+  },
+  "OpenMissions": {
+    "algorithm": "JustReturn",
+    "action": "ClickRect",
+    "specificRect": [1050, 172, 80, 24],
+    "postDelay": 900,
+    "next": ["@MissionPage"]
+  },
+  "MissionPage": {
+    "algorithm": "OcrDetect",
+    "text": ["当前任务进度"],
+    "roi": [1050, 610, 220, 95],
+    "action": "DoNothing",
+    "next": []
+  },
+  "ClaimFirstMission": {
+    "algorithm": "JustReturn",
+    "action": "ClickRect",
+    "specificRect": [160, 380, 80, 60],
+    "postDelay": 900,
+    "next": ["@DismissMissionReward", "@MissionPage"]
+  },
+  "DismissMissionReward": {
+    "algorithm": "OcrDetect",
+    "text": ["获得物资"],
+    "roi": [400, 100, 480, 220],
+    "action": "ClickRect",
+    "specificRect": [640, 640, 40, 20],
+    "postDelay": 700,
+    "maxTimes": 3,
+    "next": ["@MissionPage", "@DismissMissionReward"]
+  }
+}

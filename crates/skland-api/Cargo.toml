@@ -1,0 +1,30 @@
+[package]
+name = "skland-api"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Rust Skland authentication and Arknights account data client"
+
+[dependencies]
+aes = "0.8"
+base64 = "0.22"
+cbc = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+cipher = { version = "0.4", features = ["block-padding"] }
+des = "0.8"
+flate2 = "1"
+hex = "0.4"
+hmac = "0.12"
+md-5 = "0.10"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "gzip"] }
+rsa = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "time"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

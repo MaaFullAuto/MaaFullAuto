@@ -1,0 +1,28 @@
+{
+  "ClickStageName": {
+    "text": ["${code}"]
+  },
+  "ClickedCorrectStage": {
+    "text": ["${code}"],
+    "action": "DoNothing",
+    "next": ["UsePrtsSuccessCheck", "@NoProxy", "@NoProxyAlt", "StageQueue@CheckPrts"]
+  },
+  "NoProxy": {
+    "$inherit": "UnableToAgent",
+    "template": "UnableToAgent.png",
+    "action": "DoNothing",
+    "next": [],
+    "sub": [],
+    "exceededNext": [],
+    "onErrorNext": []
+  },
+  "NoProxyAlt": {
+    "$inherit": "UnableToAgent2",
+    "template": "UnableToAgent2.png",
+    "action": "DoNothing",
+    "next": [],
+    "sub": [],
+    "exceededNext": [],
+    "onErrorNext": []
+  }
+}

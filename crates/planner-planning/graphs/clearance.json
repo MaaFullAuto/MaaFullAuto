@@ -1,0 +1,29 @@
+{
+  "Area": {
+    "algorithm": "JustReturn",
+    "next": ["@Map", "@Region", "@Locked"]
+  },
+  "Map": {
+    "$inherit": "ClickStageName",
+    "text": "${codes}",
+    "action": "DoNothing",
+    "next": []
+  },
+  "Region": {
+    "$inherit": "SS-OpenOcr",
+    "text": ["${region}"],
+    "roi": [0, 0, 1280, 720],
+    "next": ["@Map", "@Locked"]
+  },
+  "Locked": {
+    "algorithm": "OcrDetect",
+    "text": ["尚未解锁", "解锁条件", "尚未开放"],
+    "roi": [0, 0, 1280, 720],
+    "action": "Stop"
+  },
+  "NonPerfect": {
+    "$inherit": "StageDrops-Stars-2",
+    "action": "DoNothing",
+    "next": []
+  }
+}

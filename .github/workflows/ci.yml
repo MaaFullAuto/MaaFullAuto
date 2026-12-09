@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  detect-changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check changed paths
+        id: filter
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+            HEAD="${{ github.event.pull_request.head.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+            HEAD="${{ github.sha }}"
+            if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+              echo "code=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          CHANGED="$(git diff --name-only "$BASE" "$HEAD")"
+          echo "Changed files:"
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -qvE '(^LICENSE$|\.md$)'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  check-linux:
+    name: Lint & Test (Linux)
+    needs: detect-changes
+    if: needs.detect-changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format check
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test workspace
+        run: cargo test --locked -p skland-api -p planner-core -p planner-runtime -p planner-planning -p planner-execution -p planner-daemon
+
+  build-windows:
+    name: Test & Build (Windows x64)
+    needs: detect-changes
+    if: needs.detect-changes.outputs.code == 'true'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Clippy (Windows)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test Windows runtime & daemon
+        run: |
+          cargo test --locked -p planner-runtime --lib
+          cargo test --locked -p planner-daemon --lib --test config_examples
+      - name: Build release binaries
+        run: cargo build --locked --release --workspace --bins
+      - name: Package Windows binaries
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          foreach ($bin in @('planner-daemon.exe', 'planner-executor.exe', 'planner-worker.exe')) {
+            Copy-Item -Path (Join-Path 'target\release' $bin) -Destination (Join-Path 'dist' $bin) -Force
+          }
+          Compress-Archive -Path dist\* -DestinationPath maa-fullauto-win-x64.zip -Force
+          $zipHash = (Get-FileHash -Algorithm SHA256 -Path maa-fullauto-win-x64.zip).Hash.ToLowerInvariant()
+          "$zipHash  maa-fullauto-win-x64.zip" | Set-Content -Encoding ascii -Path SHA256SUMS.txt
+          Get-Content SHA256SUMS.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: maa-fullauto-win-x64
+          path: |
+            maa-fullauto-win-x64.zip
+            SHA256SUMS.txt
+          retention-days: 30
+
+  ci-gate:
+    name: CI Gate
+    needs: [detect-changes, check-linux, build-windows]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify required checks
+        run: |
+          if [ "${{ needs.detect-changes.result }}" != "success" ]; then
+            echo "detect-changes failed"
+            exit 1
+          fi
+          if [ "${{ needs.detect-changes.outputs.code }}" = "false" ]; then
+            echo "Docs-only change; skipping Rust build checks."
+            exit 0
+          fi
+          if [ "${{ needs.check-linux.result }}" != "success" ] || [ "${{ needs.build-windows.result }}" != "success" ]; then
+            echo "Required CI checks failed: linux=${{ needs.check-linux.result }}, windows=${{ needs.build-windows.result }}"
+            exit 1
+          fi

@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Kyaru.Texture2DDecoder</id>
+    <version>0.17.0</version>
+    <title>Texture2DDecoder</title>
+    <authors>Texture2DDecoderWrapper</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/KiruyaMomochi/Texture2DDecoder</projectUrl>
+    <description>Decodes Unity's Texture2D assets to image.</description>
+    <copyright>Copyright © Kiruya Momochi 2020-2022; Copyright © Perfare 2020-2022; Copyright © hozuki 2020</copyright>
+    <tags>unity</tags>
+    <repository type="git" url="https://github.com/KiruyaMomochi/Texture2DDecoder" commit="ad5e7257d76542db17b6db7eff0c6d44b616c55d" />
+    <dependencies>
+      <group targetFramework="net5.0" />
+    </dependencies>
+  </metadata>
+</package>

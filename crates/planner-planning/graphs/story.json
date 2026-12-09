@@ -1,0 +1,59 @@
+{
+  "PlotBegin": {
+    "algorithm": "JustReturn",
+    "next": ["@PlotPanel", "@PlotRight"]
+  },
+  "PlotRight": {
+    "baseTask": "FullStageNavigation",
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": ["@PlotSeek"],
+    "reduceOtherTimes": [],
+    "next": ["@PlotRight"],
+    "maxTimes": 10
+  },
+  "PlotSeek": {
+    "algorithm": "JustReturn",
+    "next": ["@PlotClick", "@PlotLeft"]
+  },
+  "PlotLeft": {
+    "baseTask": "ChapterSlowlySwipeToTheLeft",
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "next": ["@PlotSeek"],
+    "maxTimes": 20
+  },
+  "PlotClick": {
+    "baseTask": "ClickStageName",
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "text": ["${code}"],
+    "next": ["@PlotPanel"],
+    "maxTimes": 1
+  },
+  "PlotPanel": {
+    "baseTask": "ClickedCorrectStage",
+    "sub": ["BattleStartPlot"],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "text": ["${code}"],
+    "roi": [230, 300, 260, 70],
+    "action": "DoNothing",
+    "next": ["@PlotReturned"]
+  },
+  "PlotReturned": {
+    "baseTask": "ClickStageName",
+    "sub": [],
+    "onErrorNext": [],
+    "exceededNext": [],
+    "reduceOtherTimes": [],
+    "text": ["${code}"],
+    "action": "DoNothing",
+    "next": []
+  }
+}
