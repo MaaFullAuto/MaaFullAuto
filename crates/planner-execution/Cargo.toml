@@ -1,0 +1,24 @@
+[package]
+name = "planner-execution"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.88"
+
+[dependencies]
+crossbeam-channel = "0.5"
+planner-core = { path = "../planner-core", default-features = false }
+planner-planning = { path = "../planner-planning" }
+planner-runtime = { path = "../planner-runtime" }
+serde.workspace = true
+serde_json = { workspace = true, features = ["preserve_order"] }
+thiserror.workspace = true
+sha2.workspace = true
+hex.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = "0.59"
+
+[dev-dependencies]
+tempfile.workspace = true
+toml.workspace = true

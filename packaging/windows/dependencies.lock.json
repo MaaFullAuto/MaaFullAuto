@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "updated_at": "2026-11-14",
+  "dotnet": {
+    "version": "8.0.34",
+    "file": "dotnet-runtime-8.0.34-win-x64.exe",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/Runtime/8.0.34/dotnet-runtime-8.0.34-win-x64.exe",
+    "bytes": 28451136,
+    "sha256": "cd57fd46bed9134f61b735ebc94592fa3872c6ba2c3562326a8eb47cf139ca75",
+    "sha512": "88b85dd84f4061d593177a1bad1cfda6d1b260fb950de5dd4d8457b17a89fbfc0fedfe8e90878915c2f3632e9385bf7bb51e5c4a6a2af2c9f45656ce22b0ff5a",
+    "metadata": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/8.0/releases.json",
+    "license": "https://dotnet.microsoft.com/en-us/dotnet/terms/dotnet-license"
+  },
+  "vcredist": {
+    "version": "14.52.37029.0",
+    "file": "VC_redist.x64.exe",
+    "url": "https://download.visualstudio.microsoft.com/download/pr/78d061c5-9ef3-42ab-98ed-3309d1095dc4/9C02C9ED120F671B900E6B9471D890E3B2414117A7E53F4AE2E855466FA2B7C9/VC_redist.x64.exe",
+    "bytes": 18863624,
+    "sha256": "9c02c9ed120f671b900e6b9471d890e3b2414117a7e53f4ae2e855466fa2b7c9",
+    "sha512": "e38e75ccd3c4c38713afb452fa70f56a78006cdac14c9404836fa43fb02e5cec8b0fe20f7f492c20c5a7f4bf7cc6007c69a711d11e9869da41763b8e224fa399",
+    "metadata": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+    "license": "https://visualstudio.microsoft.com/license-terms/"
+  }
+}

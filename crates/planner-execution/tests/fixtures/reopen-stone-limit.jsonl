@@ -1,0 +1,17 @@
+{"message":10001,"payload":{"taskchain":"Fight","taskid":13},"received_at_ms":1795400347152}
+{"message":20003,"payload":{"taskchain":"Fight","taskid":13,"subtask":"ProcessTask","what":"ExceededLimit","details":{"task":"StartButton1","exec_times":0,"max_times":0}},"received_at_ms":1795400347707}
+{"message":20001,"payload":{"taskchain":"Fight","taskid":13,"subtask":"ProcessTask","details":{"task":"Stop","exec_times":1,"max_times":2147483647}},"received_at_ms":1795400348218}
+{"message":20003,"payload":{"taskchain":"Fight","taskid":13,"subtask":"FightTimesTask","what":"SanityBeforeStage","details":{"current_sanity":1}},"received_at_ms":1795400349266}
+{"message":20003,"payload":{"taskchain":"Fight","taskid":13,"subtask":"FightTimesTask","what":"FightTimes","details":{"sanity_cost":9,"times_finished":0}},"received_at_ms":1795400349286}
+{"message":20001,"payload":{"taskchain":"Fight","taskid":13,"subtask":"ProcessTask","details":{"task":"StartButton1","exec_times":1,"max_times":1}},"received_at_ms":1795400349286}
+{"message":20002,"payload":{"taskchain":"Fight","taskid":13,"subtask":"ProcessTask","details":{"task":"StartButton1","exec_times":1,"max_times":1}},"received_at_ms":1795400350388}
+{"message":20001,"payload":{"taskchain":"Fight","taskid":13,"subtask":"ProcessTask","details":{"task":"UseStone","exec_times":1,"max_times":2147483647}},"received_at_ms":1795400350935}
+{"message":20002,"payload":{"taskchain":"Fight","taskid":13,"subtask":"ProcessTask","details":{"task":"UseStone","exec_times":1,"max_times":2147483647}},"received_at_ms":1795400350935}
+{"message":20003,"payload":{"taskchain":"Fight","taskid":13,"subtask":"ProcessTask","what":"ExceededLimit","details":{"task":"StoneConfirm","exec_times":0,"max_times":0}},"received_at_ms":1795400351445}
+{"message":20001,"payload":{"taskchain":"Fight","taskid":13,"subtask":"ProcessTask","details":{"task":"CloseStonePage","exec_times":1,"max_times":2}},"received_at_ms":1795400351946}
+{"message":20002,"payload":{"taskchain":"Fight","taskid":13,"subtask":"ProcessTask","details":{"task":"CloseStonePage","exec_times":1,"max_times":2}},"received_at_ms":1795400352047}
+{"message":20003,"payload":{"taskchain":"Fight","taskid":13,"subtask":"ProcessTask","what":"ExceededLimit","details":{"task":"StartButton1","exec_times":1,"max_times":1}},"received_at_ms":1795400352565}
+{"message":20003,"payload":{"taskchain":"Fight","taskid":13,"subtask":"FightTimesTask","what":"SanityBeforeStage","details":{"current_sanity":1}},"received_at_ms":1795400353091}
+{"message":20003,"payload":{"taskchain":"Fight","taskid":13,"subtask":"FightTimesTask","what":"FightTimes","details":{"sanity_cost":9,"times_finished":0}},"received_at_ms":1795400353107}
+{"message":20001,"payload":{"taskchain":"Fight","taskid":13,"subtask":"ProcessTask","details":{"task":"Stop","exec_times":1,"max_times":2147483647}},"received_at_ms":1795400353107}
+{"message":10002,"payload":{"taskchain":"Fight","taskid":13},"received_at_ms":1795400353608}

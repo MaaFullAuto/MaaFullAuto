@@ -1,0 +1,13 @@
+{
+  "Root": {
+    "algorithm": "JustReturn",
+    "next": "${candidates}"
+  },
+  "BackToActivity": {
+    "$inherit": "Return",
+    "maxTimes": 4,
+    "exceededNext": [],
+    "onErrorNext": [],
+    "next": "${candidates}"
+  }
+}

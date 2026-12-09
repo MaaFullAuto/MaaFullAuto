@@ -1,0 +1,60 @@
+name = "reference"
+enabled = false
+emulator = "MuMu示例"
+character = "示例博士"
+
+[inventory]
+purchase_certificates = 2000
+chips = { "先锋芯片" = 8, "近卫芯片" = 8 }
+lmd = 1000000
+skill_summaries = [50, 50, 100]
+carbons = [50, 50, 50]
+
+[fight]
+priority = ["chips", "purchase_certificates", "materials", "lmd", "skill_summaries"]
+material_stages = {}
+fallback_stages = ["1-7"]
+
+# 如需为此账号覆盖信用商店名单，可取消下面三行的注释。
+# [core.Mall]
+# buy_first = ["招聘许可", "龙门币"]
+# blacklist = ["家具"]
+
+# 路径相对于本账号文件。四份方案是占位，启用前需替换。
+[infrast.plans]
+normal = "../infrast/reference/normal.json"
+three_gold = "../infrast/reference/three-gold.json"
+orundum = "../infrast/reference/orundum.json"
+sell_only = "../infrast/reference/sell-only.json"
+[infrast.processing]
+strategy = { "蚀清:精二" = ["T4"], "镜匠:精二" = ["T4"], "年" = ["T4", "T5"] }
+
+[infrast.processing.nine_colored_deer]
+padding_materials = ["技巧概要·卷1", "技巧概要·卷2", "碳", "碳素", "T1", "T2"]
+
+[[schemes]]
+id = "daily"
+tasks = ["infrast", "fight", "credit", "recruit", "rewards"]
+
+[[schemes]]
+id = "evening"
+tasks = ["recruit", "rewards"]
+# 只覆盖此方案的一项策略，其他字段继续继承。
+[schemes.core.Recruit]
+refresh = false
+
+# 手动运行这些方案，或显式加入日程。
+[[schemes]]
+id = "活动开荒"
+tasks = ["clearance"]
+
+[[schemes]]
+id = "卫戍协议"
+tasks = ["stronghold_protocol"]
+
+# 替换为当前地图的本地保全作业后取消注释。省略工具人名单时使用游戏内编队。
+# [[schemes]]
+# id = "保全派驻"
+# tasks = ["sss"]
+# [schemes.sss]
+# file = "../sss.json"

@@ -1,0 +1,13 @@
+{"message":10001,"payload":{"taskchain":"Fight","taskid":5},"received_at_ms":1795458164785}
+{"message":20003,"payload":{"taskchain":"Fight","taskid":5,"subtask":"FightTimesTask","what":"SanityBeforeStage","details":{"current_sanity":11}},"received_at_ms":1795458199163}
+{"message":20003,"payload":{"taskchain":"Fight","taskid":5,"subtask":"FightTimesTask","what":"FightTimes","details":{"sanity_cost":12,"times_finished":0}},"received_at_ms":1795458199201}
+{"message":20001,"payload":{"taskchain":"Fight","taskid":5,"subtask":"ProcessTask","details":{"task":"StartButton1","exec_times":3,"max_times":2147483647}},"received_at_ms":1795458199201}
+{"message":20002,"payload":{"taskchain":"Fight","taskid":5,"subtask":"ProcessTask","details":{"task":"StartButton1","exec_times":3,"max_times":2147483647}},"received_at_ms":1795458200302}
+{"message":20001,"payload":{"taskchain":"Fight","taskid":5,"subtask":"ProcessTask","details":{"task":"UseStone","exec_times":3,"max_times":2147483647}},"received_at_ms":1795458200872}
+{"message":20002,"payload":{"taskchain":"Fight","taskid":5,"subtask":"ProcessTask","details":{"task":"UseStone","exec_times":3,"max_times":2147483647}},"received_at_ms":1795458200873}
+{"message":20003,"payload":{"taskchain":"Fight","taskid":5,"subtask":"ProcessTask","what":"ExceededLimit","details":{"task":"StoneConfirm","exec_times":0,"max_times":0}},"received_at_ms":1795458201394}
+{"message":20003,"payload":{"taskchain":"Fight","taskid":5,"subtask":"ProcessTask","what":"ExceededLimit","details":{"task":"CloseStonePage","exec_times":2,"max_times":2}},"received_at_ms":1795458201895}
+{"message":20001,"payload":{"taskchain":"Fight","taskid":5,"subtask":"ProcessTask","details":{"task":"CloseStonePageExceeded","exec_times":1,"max_times":2}},"received_at_ms":1795458202395}
+{"message":20002,"payload":{"taskchain":"Fight","taskid":5,"subtask":"ProcessTask","details":{"task":"CloseStonePageExceeded","exec_times":1,"max_times":2}},"received_at_ms":1795458202496}
+{"message":20001,"payload":{"taskchain":"Fight","taskid":5,"subtask":"ProcessTask","details":{"task":"Stop","exec_times":1,"max_times":2147483647}},"received_at_ms":1795458203004}
+{"message":10002,"payload":{"taskchain":"Fight","taskid":5},"received_at_ms":1795458203505}

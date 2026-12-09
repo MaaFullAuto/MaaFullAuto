@@ -1,0 +1,5 @@
+{"message":10001,"payload":{"taskid":16,"taskchain":"Custom"},"received_at_ms":1795275012000}
+{"message":20001,"payload":{"taskid":16,"taskchain":"Custom","subtask":"EventShopTask","details":{}},"received_at_ms":1795275012000}
+{"message":20003,"payload":{"taskid":16,"taskchain":"Custom","subtask":"EventShopTask","what":"EventShopResult","details":{"reason":"completed","purchased_count":36}},"received_at_ms":1795275012000}
+{"message":20002,"payload":{"taskid":16,"taskchain":"Custom","subtask":"EventShopTask","details":{"reason":"completed","purchased_count":36}},"received_at_ms":1795275012000}
+{"message":10002,"payload":{"taskid":16,"taskchain":"Custom"},"received_at_ms":1795275012000}

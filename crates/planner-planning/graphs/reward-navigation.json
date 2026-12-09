@@ -1,0 +1,27 @@
+{
+  "Home": {
+    "action": "DoNothing",
+    "next": ["@Terminal"]
+  },
+  "TerminalReady": {
+    "next": ["@Open"]
+  },
+  "OpenOcr": {
+    "postDelay": 4000
+  },
+  "OpenTemplate": {
+    "postDelay": 4000
+  },
+  "Entry": {
+    "next": "${after_entry}",
+    "maxTimes": 2,
+    "exceededNext": [],
+    "cache": false
+  },
+  "DirectEntry": {
+    "onErrorNext": ["@HomeRoute"]
+  },
+  "CachedControls": {
+    "next": ["@CachedClaim", "@MissionControls", "@Locked", "@Incomplete", "@NoClaim"]
+  }
+}

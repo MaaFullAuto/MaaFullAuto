@@ -1,0 +1,26 @@
+{
+  "Material": {
+    "baseTask": "MiniGame@MaterialSynthesis@Material",
+    "template": "${template}",
+    "next": ["@MaterialName"]
+  },
+  "MaterialName": {
+    "algorithm": "OcrDetect",
+    "text": ["${name}"],
+    "fullMatch": true,
+    "roi": [500, 541, 220, 55],
+    "action": "DoNothing"
+  },
+  "Recipe": {
+    "algorithm": "OcrDetect",
+    "text": ["${name}"],
+    "fullMatch": true,
+    "roi": [247, 87, 1000, 583],
+    "action": "ClickSelf",
+    "postDelay": 600
+  },
+  "FindRecipe": {
+    "algorithm": "JustReturn",
+    "next": ["@Recipe", "@Scroll"]
+  }
+}

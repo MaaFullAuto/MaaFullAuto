@@ -1,0 +1,99 @@
+{
+  "MissionReady": {
+    "algorithm": "OcrDetect",
+    "text": "${mission_texts}",
+    "fullMatch": true,
+    "roi": [0, 0, 1280, 720],
+    "action": "DoNothing",
+    "next": ["@MissionControls", "@Locked", "@Incomplete", "@NoClaim"]
+  },
+  "MissionControls": {
+    "algorithm": "OcrDetect",
+    "text": ["一键领取", "键领取"],
+    "fullMatch": true,
+    "roi": [0, 0, 1280, 720],
+    "action": "DoNothing",
+    "next": ["@Claim", "@Locked", "@Incomplete", "@NoClaim"]
+  },
+  "Claim": {
+    "algorithm": "OcrDetect",
+    "text": ["一键领取", "键领取"],
+    "fullMatch": true,
+    "roi": [0, 0, 1280, 720],
+    "action": "ClickSelf",
+    "postDelay": 1500,
+    "next": ["@Received", "@OperatorSkip", "@Locked", "@Incomplete", "@WaitReceipt"]
+  },
+  "WaitReceipt": {
+    "algorithm": "JustReturn",
+    "postDelay": 750,
+    "maxTimes": 4,
+    "next": ["@Received", "@OperatorSkip", "@Locked", "@Incomplete", "@WaitReceipt"],
+    "exceededNext": ["@NoReceipt"]
+  },
+  "OperatorSkip": {
+    "$inherit": "RecruitingActivitiesRecruitSkip",
+    "template": "RecruitSkip.png",
+    "postDelay": 800,
+    "reduceOtherTimes": [],
+    "next": ["@Received", "@ReturnedToMissions", "@OperatorAdvance"]
+  },
+  "OperatorAdvance": {
+    "$inherit": "RecruitingActivitiesRecruitSkipWithoutButton",
+    "maxTimes": 3,
+    "postDelay": 800,
+    "next": ["@Received", "@ReturnedToMissions", "@OperatorAdvance"],
+    "exceededNext": ["@NoReceipt"]
+  },
+  "ReturnedToMissions": {
+    "algorithm": "OcrDetect",
+    "text": "${mission_texts}",
+    "fullMatch": true,
+    "action": "DoNothing",
+    "next": ["@Received", "@WaitAfterReturn"]
+  },
+  "WaitAfterReturn": {
+    "algorithm": "JustReturn",
+    "action": "DoNothing",
+    "postDelay": 750,
+    "maxTimes": 4,
+    "next": ["@Received", "@WaitAfterReturn"],
+    "exceededNext": ["@NoReceipt"]
+  },
+  "Received": {
+    "baseTask": "SignInEventEarnRewards",
+    "action": "ClickRect",
+    "specificRect": [620, 625, 40, 35],
+    "postDelay": 1200,
+    "next": ["@Received", "@ReceiptDismissed"],
+    "exceededNext": [],
+    "maxTimes": 10
+  },
+  "ReceiptDismissed": {
+    "algorithm": "JustReturn",
+    "action": "DoNothing",
+    "next": []
+  },
+  "NoReceipt": {
+    "algorithm": "JustReturn",
+    "next": []
+  },
+  "NoClaim": {
+    "algorithm": "JustReturn",
+    "next": []
+  },
+  "Locked": {
+    "algorithm": "OcrDetect",
+    "text": ["尚未开放", "尚未解锁"],
+    "roi": [0, 0, 1280, 720],
+    "action": "DoNothing",
+    "next": []
+  },
+  "Incomplete": {
+    "algorithm": "OcrDetect",
+    "text": ["未完成", "尚未达成"],
+    "roi": [0, 0, 1280, 720],
+    "action": "DoNothing",
+    "next": []
+  }
+}

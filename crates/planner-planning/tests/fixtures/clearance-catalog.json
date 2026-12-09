@@ -1,0 +1,84 @@
+{
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "stage_table": {
+    "stages": {
+      "act_01": {
+        "stageId": "act_01",
+        "levelId": "activities/act/level_act_01",
+        "zoneId": "zone",
+        "code": "EV-EX-1",
+        "difficulty": "NORMAL",
+        "hardStagedId": "act_01#f#",
+        "unlockCondition": []
+      },
+      "act_01#f#": {
+        "stageId": "act_01#f#",
+        "levelId": "activities/act/level_act_01",
+        "zoneId": "zone",
+        "code": "EV-EX-1",
+        "difficulty": "FOUR_STAR",
+        "hardStagedId": null,
+        "unlockCondition": [
+          {
+            "stageId": "act_01",
+            "completeState": "COMPLETE"
+          }
+        ]
+      },
+      "act_02": {
+        "stageId": "act_02",
+        "levelId": "activities/act/level_act_02",
+        "zoneId": "zone",
+        "code": "EV-EX-2",
+        "difficulty": "NORMAL",
+        "hardStagedId": "act_02#f#",
+        "unlockCondition": [
+          {
+            "stageId": "act_01",
+            "completeState": "PASS"
+          }
+        ]
+      },
+      "act_02#f#": {
+        "stageId": "act_02#f#",
+        "levelId": "activities/act/level_act_02",
+        "zoneId": "zone",
+        "code": "EV-EX-2",
+        "difficulty": "FOUR_STAR",
+        "hardStagedId": null,
+        "unlockCondition": [
+          {
+            "stageId": "act_02",
+            "completeState": "COMPLETE"
+          }
+        ]
+      }
+    }
+  },
+  "zone_table": {
+    "zones": {
+      "zone": {
+        "zoneNameSecond": "区域"
+      }
+    },
+    "zoneValidInfo": {
+      "zone": {
+        "startTs": 1000,
+        "endTs": 2999
+      }
+    }
+  },
+  "activity_table": {
+    "zoneToActivity": {
+      "zone": "event"
+    },
+    "basicInfo": {
+      "event": {
+        "id": "event",
+        "name": "测试活动",
+        "startTime": 1000,
+        "endTime": 3000
+      }
+    }
+  }
+}

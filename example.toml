@@ -1,0 +1,105 @@
+# config.toml 根表是 daemon 层。账号和方案只需写与这里不同的值。
+maintenance = false
+maintenance_time = "11:00"
+cleanup = false
+execution_timeout = 7200
+# web_host = "127.0.0.1"
+# web_port = 8765
+# web_trust_loopback_proxy = false
+# touch_mode = "MiniTouch"
+# core_mode = "patched" # "patched"（默认，自动更新补丁版 Core）或 "official"（官方原版 Core）
+# ocr = { backend = "auto" }
+# ocr = { backend = "cpu" }
+# ocr = { backend = "gpu", description = "NVIDIA GeForce RTX 5060" }
+# 同名显卡可用 instance_path 指定 Windows 设备实例路径。
+# mumu = 'C:\Program Files\Netease\MuMu'
+# runtime_directory = "runtimes"
+# auth_directory = "auth"
+
+# 统一库存保持目标：驱动活动刷图、非活动优先级刷图、加工站常规合成与九色鹿垫刀保留。
+[inventory]
+chips = 20 # 每种芯片和芯片组的数量，也可填中文名到数量的映射
+purchase_certificates = 0
+lmd = 1000000
+skill_summaries = [50, 50, 100] # [卷1, 卷2, 卷3(按等效3级比较)]
+carbons = [50, 50, 50] # [碳, 碳素, 碳素组]
+materials = { T1 = 50, T2 = 100, "固源岩" = "+inf", "装置" = "+inf", T3 = 100, "扭转醇" = 0, "轻锰矿" = 0, "研磨石" = 0, "RMA70-12" = 0, T4 = 20, "三水锰矿" = 0, "五水研磨石" = 0, "改量装置" = 0, "白马醇" = 0, "糖聚块" = 0, "聚酸酯块" = 0, "RMA70-24" = 0, T5 = 10, "双极纳米片" = 0, "D32钢" = 0 }
+
+# MAA Full Auto 决定何时剿灭、保全、选关和补库存。普通刷图的用药也供复刻代理继承。
+[fight]
+annihilation = true
+sss = false
+priority = ["chips", "purchase_certificates", "materials", "lmd", "skill_summaries"]
+material_stages = {}
+fallback_stages = ["1-7"]
+
+[sidestory]
+shop_blacklist = ["数据增补仪", "数据增补条", "家具零件"]
+
+[credit]
+support_battle = true # 每个账号每游戏日最多一次
+
+[infrast]
+plan_index = "auto"
+# 固定和 expert 换班共用；独立材料制造只进入加工站。
+facility_order = ["Trade", "Mfg", "Control", "Power", "Office", "Reception", "Recycle", "Processing", "Training", "Dorm", "AssistantChange"]
+
+[infrast.inventory]
+rock_exit = 140
+rock_enter = 240
+device_exit = 70
+device_enter = 120
+lmd_min = 100000
+gold_low = 500
+gold_high = 2000
+shards_low = 10
+shards_high = 100
+
+[infrast.processing]
+strategy = { "蚀清:精二" = ["T4"], "镜匠:精二" = ["T4"], "年" = ["T4", "T5"] }
+
+# 原生参数在提交前覆盖业务参数。这里只列 Core 必填项及 MAA Full Auto 选用的策略。
+[core.StartUp]
+start_game_enabled = true
+
+[core.Fight]
+series = 0
+medicine_expire_days = 2
+
+[core.Infrast]
+replenish = true
+continue_training = true
+dorm_notstationed_enabled = true
+dorm_trust_enabled = true
+
+[core.Mall]
+force_shopping_if_credit_full = true
+
+[core.Recruit]
+times = 4
+select = [4, 5]
+confirm = [3, 4, 5]
+refresh = true
+preserve_tags = ["支援机械"]
+level3_recruitment_permit_reserve = 50
+
+[core.Award]
+mail = true
+recruit = true
+orundum = true
+mining = true
+specialaccess = true
+signinevent = true
+
+[core.Copilot]
+ignore_requirements = true
+
+# [cache]
+# apk_days = 1
+# download_days = 3
+# cache_days = 3
+# core_keep = 1
+
+# [advanced]
+# resource_directory = 'C:\MaaFullAuto\resources'
+# adb = 'C:\MuMu\nx_main\adb.exe'

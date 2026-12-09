@@ -1,0 +1,17 @@
+{
+  "side_stories": [
+    {
+      "key": "SS",
+      "name": "测试活动",
+      "tip": "",
+      "starts_at": 1000,
+      "ends_at": 3000,
+      "timezone_offset": 8,
+      "stages": [],
+      "minimum_required": null,
+      "original": null
+    }
+  ],
+  "resource_collection": null,
+  "mini_games": []
+}
